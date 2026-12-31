@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff9dcc">
+<title>For Tanvi 💗 | Birthday Surprise</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe0ef, #eadcff, #fff0f7);
+  color: #873c72;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px 10px;
+  text-align: center;
+  color: #e34e9a;
+  font-weight: bold;
+  font-size: 21px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+}
+
+.nav-btn {
+  border: 1px solid white;
+  background: #ffffffb8;
+  color: #a54c91;
+  border-radius: 25px;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: #e76bac;
+  color: white;
+}
+
+.page {
+  display: none;
+  max-width: 700px;
+  min-height: 75vh;
+  margin: auto;
+  padding: 28px 18px 35px;
+  text-align: center;
+  animation: fade .4s ease;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: clamp(36px, 9vw, 58px);
+  color: #e34e9a;
+  margin: 16px 0;
+}
+
+h2 {
+  color: #bc59a6;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.emoji {
+  font-size: 50px;
+  margin: 12px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.card {
+  width: 100%;
+  padding: 25px 20px;
+  margin: 15px 0;
+  border-radius: 26px;
+  background: #ffffffc9;
+  border: 1px solid white;
+  box-shadow: 0 12px 35px #bd73a822;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.time {
+  background: linear-gradient(145deg, #ff9bc9, #bb8af3);
+  color: white;
+  border-radius: 15px;
+  padding: 14px 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.time strong {
+  display: block;
+  font-size: clamp(22px, 6vw, 32px);
+}
+
+.time small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.action {
+  background: linear-gradient(120deg, #ff70b4, #ad78f5);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 23px;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 10px 5px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #d77fbd45;
+}
+
+.action:active {
+  transform: scale(.97);
+}
+
+.birthday-message {
+  text-align: left;
+  line-height: 2;
+}
+
+footer {
+  padding: 20px 10px;
+  text-align: center;
+  color: #b45b9d;
+  font-size: 13px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 10;
+  animation: rise 4s linear forwards;
+}
+
+.progress {
+  color: #b2589a;
+  font-size: 13px;
+  margin: 12px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 380px) {
+  .page { padding: 20px 12px; }
+  .card { padding: 20px 13px; }
+  .countdown { gap: 5px; }
+  .time { padding: 12px 3px; }
+  .time small { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>🎀 A Special Website for Tanvi 💗</header>
+
+<nav>
+  <button class="nav-btn active" id="tab1"
+    onclick="showPage(1)">🏠 Home</button>
+
+  <button class="nav-btn" id="tab2"
+    onclick="showPage(2)">💌 For Tanvi</button>
+
+  <button class="nav-btn" id="tab3"
+    onclick="showPage(3)">🎁 Surprise</button>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<section class="page active" id="page1">
+
+  <div class="emoji">🎂💗🎀</div>
+
+  <p>A little surprise for my favourite person</p>
+
+  <h1>Hey, Tanvi! 💕</h1>
+
+  <div class="card">
+    <h2>✨ Your Birthday Is Coming! ✨</h2>
+
+    <p>Someone as special as you deserves a countdown!</p>
+
+    <div class="countdown">
+      <div class="time">
+        <strong id="days">08</strong>
+        <small>DAYS</small>
+      </div>
+
+      <div class="time">
+        <strong id="hours">00</strong>
+        <small>HOURS</small>
+      </div>
+
+      <div class="time">
+        <strong id="minutes">00</strong>
+        <small>MINUTES</small>
+      </div>
+
+      <div class="time">
+        <strong id="seconds">00</strong>
+        <small>SECONDS</small>
+      </div>
+    </div>
+
+    <p>📅 January 8, 2027</p>
+    <p>💖 Counting down to YOUR special day, Tanvi! 💖</p>
+  </div>
+
+  <p>
+    Get ready for a day full of happiness, laughter,
+    love and beautiful memories! 🌸
+  </p>
+
+  <button class="action" onclick="showPage(2)">
+    Next Page ➜ 💌
+  </button>
+
+  <div class="progress">Page 1 of 3</div>
+</section>
+
+<!-- PAGE 2: FRIENDSHIP -->
+<section class="page" id="page2">
+
+  <div class="emoji">🦋🌷💖</div>
+
+  <h2>Dear Tanvi, My Bestie 💗</h2>
+
+  <div class="card">
+    <p class="birthday-message">
+      Dear Tanvi, 💕<br><br>
+
+      Some people enter our lives and make ordinary
+      days feel extraordinary. You are one of those
+      people, and I'm so happy to have you as my best friend. 🥹<br><br>
+
+      Thank you for all the laughs, silly conversations,
+      unforgettable memories, and little moments that
+      make our friendship so special. 🌸<br><br>
+
+      Tanvi, I hope you always keep smiling, keep
+      chasing your dreams, and never forget how
+      amazing you truly are. 🦋<br><br>
+
+      May we continue making countless memories,
+      laughing at random things, sharing stories,
+      and supporting each other through everything. 💖<br><br>
+
+      You deserve all the happiness this world has
+      to offer. I'm lucky to call you my best friend! 🫶🏻<br><br>
+
+      <strong>Our friendship is one of my favourite
+      parts of life. Love you, Tanvi! 🎀</strong>
+    </p>
+  </div>
+
+  <p>💕 Best friends make ordinary moments magical. 💕</p>
+
+  <div>
+    <button class="action" onclick="showPage(1)">⬅ Back</button>
+    <button class="action" onclick="showPage(3)">Next ➜ 🎁</button>
+  </div>
+
+  <div class="progress">Page 2 of 3</div>
+</section>
+
+<!-- PAGE 3: BIRTHDAY SURPRISE -->
+<section class="page" id="page3">
+
+  <div class="emoji">🎁👑💝</div>
+
+  <h1>For You, Tanvi! 💗</h1>
+
+  <div class="card">
+    <h2>My Favourite Birthday Girl 🌷</h2>
+
+    <p>
+      Tanvi, January 8 is a very special date because
+      it's the day we celebrate YOU! 🎂💖<br><br>
+
+      May your new year of life be filled with beautiful
+      adventures, exciting opportunities, genuine
+      friendships, success and endless laughter. ✨<br><br>
+
+      I hope your biggest dreams come closer to reality
+      and every new day gives you something wonderful
+      to look forward to. 🌸<br><br>
+
+      Always remember that you are special, you matter,
+      and you deserve kindness and happiness every day. 🦋<br><br>
+
+      Thank you for being my best friend, Tanvi.
+      Here's to more memories, more laughter, and
+      more amazing moments together! 💕<br><br>
+
+      <strong>HAPPY BIRTHDAY IN ADVANCE,
+      TANVI! 🎂🎀💗</strong>
+    </p>
+  </div>
+
+  <button class="action" onclick="celebrate()">
+    💖 Tap For Your Surprise 💖
+  </button>
+
+  <p id="loveMessage"></p>
+
+  <div>
+    <button class="action" onclick="showPage(2)">⬅ Back</button>
+    <button class="action" onclick="showPage(1)">🏠 Home</button>
+  </div>
+
+  <div class="progress">Page 3 of 3</div>
+</section>
+
+<footer>
+  Made with 💗 especially for Tanvi
+  <br>January 8 🎂 | Best Friends Forever 🎀
+</footer>
+
+<script>
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+  document.getElementById("tab" + number).classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Countdown to January 8
+function updateCountdown() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let birthday = new Date(year, 0, 8, 0, 0, 0);
+
+  if (now >= birthday) {
+    birthday = new Date(year + 1, 0, 8, 0, 0, 0);
+  }
+
+  const diff = birthday.getTime() - now.getTime();
+
+  document.getElementById("days").textContent =
+    String(Math.floor(diff / 86400000)).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Birthday hearts animation
+function celebrate() {
+  const symbols = ["💗", "💖", "💕", "💝", "🌸", "✨", "🦋"];
+
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6500);
+  }
+
+  document.getElementById("loveMessage").textContent =
+    "Tanvi, you're amazing! Sending you unlimited love! 💗🥹🎀";
+}
+
+// Initial floating hearts
+window.addEventListener("load", () => {
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = ["💗", "💕", "✨", "🌸"][
+        Math.floor(Math.random() * 4)
+      ];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = "22px";
+      heart.style.animationDuration = "4s";
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4500);
+    }, i * 250);
+  }
+});
+</script>
+
+</body>
+</html>
